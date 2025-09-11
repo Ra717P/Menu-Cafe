@@ -2,7 +2,7 @@ import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 
 export default function CartPage() {
-  const { cart, removeFromCart, clearCart } = useCart();
+  const { cart, updateQuantity, removeFromCart, clearCart } = useCart();
 
   const total = cart.reduce(
     (sum, item) =>
@@ -47,9 +47,28 @@ export default function CartPage() {
               <div>
                 <h2 className="font-semibold">{item.name}</h2>
                 <p className="text-sm text-gray-500">{item.category}</p>
-                <p className="text-sm">Qty: {item.quantity}</p>
+
+                {/* Qty control di Cart */}
+                <div className="flex items-center gap-2 mt-2">
+                  <button
+                    onClick={() =>
+                      updateQuantity(item.id, Math.max(1, item.quantity - 1))
+                    }
+                    className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
+                  >
+                    -
+                  </button>
+                  <span className="px-3">{item.quantity}</span>
+                  <button
+                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
+                  >
+                    +
+                  </button>
+                </div>
               </div>
             </div>
+
             <div className="text-right">
               <p className="font-semibold">{item.price}</p>
               <button

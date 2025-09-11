@@ -1,7 +1,7 @@
 import { useCart } from "../context/CartContext";
 
 export default function CheckoutPage() {
-  const { cart } = useCart();
+  const { cart, clearCart } = useCart();
 
   if (cart.length === 0) {
     return (
@@ -19,12 +19,18 @@ export default function CheckoutPage() {
     0
   );
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Pesanan berhasil dikonfirmasi ✅");
+    clearCart();
+  };
+
   return (
     <div className="min-h-screen bg-[#fdfbf7] p-4 sm:p-6 md:p-10 flex justify-center">
       <div className="bg-white p-6 sm:p-8 md:p-10 rounded-lg shadow-md w-full max-w-lg">
         <h1 className="text-2xl sm:text-3xl font-bold mb-6">Checkout</h1>
 
-        {/* Daftar pesanan */}
+        {/* Ringkasan pesanan */}
         <ul className="mb-6">
           {cart.map((item, index) => (
             <li
@@ -43,8 +49,8 @@ export default function CheckoutPage() {
           Total: Rp {total.toLocaleString()}
         </p>
 
-        {/* Form */}
-        <form className="space-y-4">
+        {/* Form customer */}
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block mb-1 text-sm sm:text-base">Nama</label>
             <input
@@ -67,7 +73,10 @@ export default function CheckoutPage() {
             <label className="block mb-1 text-sm sm:text-base">Catatan</label>
             <textarea className="w-full border rounded px-3 py-2" rows="3" />
           </div>
-          <button className="w-full bg-[#e0b882] text-white py-2 rounded-lg hover:bg-[#d4a373] transition">
+          <button
+            type="submit"
+            className="w-full bg-[#e0b882] text-white py-2 rounded-lg hover:bg-[#d4a373] transition"
+          >
             Konfirmasi Pesanan
           </button>
         </form>
