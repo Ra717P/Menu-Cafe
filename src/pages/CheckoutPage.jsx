@@ -1,0 +1,70 @@
+import { useCart } from "../context/CartContext";
+
+export default function CheckoutPage() {
+  const { cart } = useCart();
+
+  if (cart.length === 0) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <h1 className="text-2xl font-bold">Keranjang masih kosong</h1>
+      </div>
+    );
+  }
+
+  const total = cart.reduce(
+    (sum, item) =>
+      sum + parseInt(item.price.replace(/\D/g, "")) * item.quantity,
+    0
+  );
+
+  return (
+    <div className="min-h-screen bg-[#fdfbf7] p-6 flex justify-center">
+      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-lg">
+        <h1 className="text-2xl font-bold mb-6">Checkout</h1>
+
+        {/* Daftar pesanan */}
+        <ul className="mb-6">
+          {cart.map((item, index) => (
+            <li key={index} className="flex justify-between py-1 border-b">
+              <span>
+                {item.name} x {item.quantity}
+              </span>
+              <span>{item.price}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="text-lg font-semibold mb-6">
+          Total: Rp {total.toLocaleString()}
+        </p>
+
+        {/* Form checkout */}
+        <form className="space-y-4">
+          <div>
+            <label className="block mb-1">Nama</label>
+            <input
+              type="text"
+              className="w-full border rounded px-3 py-2"
+              required
+            />
+          </div>
+          <div>
+            <label className="block mb-1">No. HP / WhatsApp</label>
+            <input
+              type="tel"
+              className="w-full border rounded px-3 py-2"
+              required
+            />
+          </div>
+          <div>
+            <label className="block mb-1">Catatan</label>
+            <textarea className="w-full border rounded px-3 py-2" rows="3" />
+          </div>
+          <button className="w-full bg-[#e0b882] text-white py-2 rounded-lg hover:bg-[#d4a373] transition">
+            Konfirmasi Pesanan
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
