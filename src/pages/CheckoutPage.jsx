@@ -1,13 +1,18 @@
+import { useState } from "react";
 import { useCart } from "../context/CartContext";
+import { useNavigate } from "react-router-dom";
 
 export default function CheckoutPage() {
   const { cart, clearCart } = useCart();
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const navigate = useNavigate();
 
   if (cart.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4">
         <h1 className="text-2xl sm:text-3xl font-bold">
-          Keranjang masih kosong
+          Keranjang masih kosong ☕
         </h1>
       </div>
     );
@@ -21,8 +26,10 @@ export default function CheckoutPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Pesanan berhasil dikonfirmasi ✅");
+
+    // Simulasi sukses
     clearCart();
+    navigate("/success"); // ✅ redirect ke halaman sukses
   };
 
   return (
@@ -30,7 +37,7 @@ export default function CheckoutPage() {
       <div className="bg-white p-6 sm:p-8 md:p-10 rounded-lg shadow-md w-full max-w-lg">
         <h1 className="text-2xl sm:text-3xl font-bold mb-6">Checkout</h1>
 
-        {/* Ringkasan pesanan */}
+        {/* Ringkasan Pesanan */}
         <ul className="mb-6">
           {cart.map((item, index) => (
             <li
@@ -49,35 +56,33 @@ export default function CheckoutPage() {
           Total: Rp {total.toLocaleString()}
         </p>
 
-        {/* Form customer */}
+        {/* Form Customer */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block mb-1 text-sm sm:text-base">Nama</label>
             <input
               type="text"
               className="w-full border rounded px-3 py-2"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               required
             />
           </div>
           <div>
-            <label className="block mb-1 text-sm sm:text-base">
-              No. HP / WhatsApp
-            </label>
+            <label className="block mb-1 text-sm sm:text-base">No. HP</label>
             <input
               type="tel"
               className="w-full border rounded px-3 py-2"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
               required
             />
-          </div>
-          <div>
-            <label className="block mb-1 text-sm sm:text-base">Catatan</label>
-            <textarea className="w-full border rounded px-3 py-2" rows="3" />
           </div>
           <button
             type="submit"
             className="w-full bg-[#e0b882] text-white py-2 rounded-lg hover:bg-[#d4a373] transition"
           >
-            Konfirmasi Pesanan
+            Bayar Sekarang
           </button>
         </form>
       </div>
