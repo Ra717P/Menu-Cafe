@@ -2,6 +2,7 @@ import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { menuItems } from "../data/menu";
+import Pagination from "../components/Pagination";
 
 export default function MenuPage() {
   const categories = [
@@ -16,22 +17,34 @@ export default function MenuPage() {
   ];
   const [selected, setSelected] = useState("All");
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 8;
+
+  // Filter item
   const filteredItems =
     selected === "All"
       ? menuItems
       : menuItems.filter((item) => item.category === selected);
+
+  // Hitung pagination
+  const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedItems = filteredItems.slice(
+    startIndex,
+    startIndex + itemsPerPage
+  );
 
   return (
     <div className="min-h-screen bg-[#fdfbf7] flex flex-col">
       <Navbar />
 
       <main className="flex-1 p-4">
-        {/* Judul */}
         <h1 className="text-2xl sm:text-3xl font-bold text-center mb-6 text-gray-800">
           Menu Kami
         </h1>
 
-        {/* Filter kategori scrollable */}
+        {/* Filter kategori */}
         <div className="flex gap-2 overflow-x-auto no-scrollbar px-2 mb-6">
           {categories.map((cat) => (
             <button
@@ -41,7 +54,10 @@ export default function MenuPage() {
                   ? "bg-[#d4a373] text-white"
                   : "bg-gray-200 text-gray-700 hover:bg-gray-300"
               }`}
-              onClick={() => setSelected(cat)}
+              onClick={() => {
+                setSelected(cat);
+                setCurrentPage(1); // reset ke halaman pertama
+              }}
             >
               {cat}
             </button>
@@ -50,7 +66,7 @@ export default function MenuPage() {
 
         {/* Grid menu */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-          {filteredItems.map((item) => (
+          {paginatedItems.map((item) => (
             <div
               key={item.id}
               className="bg-white shadow-md rounded-xl p-4 flex flex-col justify-between"
@@ -69,25 +85,21 @@ export default function MenuPage() {
               <p className="text-sm sm:text-base font-bold text-gray-700 mt-1">
                 {item.price}
               </p>
-
-              {/* Quantity & Tambah */}
-              <div className="flex items-center justify-between mt-3">
-                <div className="flex items-center gap-2">
-                  <button className="px-2 py-1 bg-gray-200 rounded text-sm">
-                    -
-                  </button>
-                  <span className="text-sm">1</span>
-                  <button className="px-2 py-1 bg-gray-200 rounded text-sm">
-                    +
-                  </button>
-                </div>
-                <button className="bg-[#d4a373] text-white px-3 py-1 rounded-md text-sm hover:bg-[#c6975e] transition">
-                  Tambah
-                </button>
-              </div>
+              <button className="mt-3 bg-[#d4a373] text-white px-3 py-2 rounded-md text-sm hover:bg-[#c6975e] transition">
+                Tambah
+              </button>
             </div>
           ))}
         </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+          />
+        )}
       </main>
 
       <Footer />
