@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { menuItems } from "../data/menu";
 import Pagination from "../components/Pagination";
+import { useCart } from "../context/CartContext"; // pastikan ini ada
 
 export default function MenuPage() {
   const categories = [
@@ -15,25 +16,32 @@ export default function MenuPage() {
     "Milk Based",
     "Etc",
   ];
+
   const [selected, setSelected] = useState("All");
-
-  // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 8;
+  const itemsPerPage = 12;
 
-  // Filter item
+  const { cart, addToCart, removeFromCart } = useCart();
+
+  // Filter menu
   const filteredItems =
     selected === "All"
       ? menuItems
       : menuItems.filter((item) => item.category === selected);
 
-  // Hitung pagination
+  // Pagination
   const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedItems = filteredItems.slice(
     startIndex,
     startIndex + itemsPerPage
   );
+
+  // Cek jumlah item di cart
+  const getQuantity = (id) => {
+    const found = cart.find((item) => item.id === id);
+    return found ? found.quantity : 0;
+  };
 
   return (
     <div className="min-h-screen bg-[#fdfbf7] flex flex-col">
@@ -56,7 +64,7 @@ export default function MenuPage() {
               }`}
               onClick={() => {
                 setSelected(cat);
-                setCurrentPage(1); // reset ke halaman pertama
+                setCurrentPage(1);
               }}
             >
               {cat}
@@ -66,30 +74,57 @@ export default function MenuPage() {
 
         {/* Grid menu */}
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-          {paginatedItems.map((item) => (
-            <div
-              key={item.id}
-              className="bg-white shadow-md rounded-xl p-4 flex flex-col justify-between"
-            >
-              <img
-                src={item.image}
-                alt={item.name}
-                className="w-full h-28 sm:h-32 md:h-40 object-cover rounded-md mb-3"
-              />
-              <h2 className="text-sm sm:text-base font-semibold text-gray-800">
-                {item.name}
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-500">
-                {item.category}
-              </p>
-              <p className="text-sm sm:text-base font-bold text-gray-700 mt-1">
-                {item.price}
-              </p>
-              <button className="mt-3 bg-[#d4a373] text-white px-3 py-2 rounded-md text-sm hover:bg-[#c6975e] transition">
-                Tambah
-              </button>
-            </div>
-          ))}
+          {paginatedItems.map((item) => {
+            const quantity = getQuantity(item.id);
+
+            return (
+              <div
+                key={item.id}
+                className="bg-white shadow-md rounded-xl p-4 flex flex-col justify-between"
+              >
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-full h-28 sm:h-32 md:h-40 object-cover rounded-md mb-3"
+                />
+                <h2 className="text-sm sm:text-base font-semibold text-gray-800">
+                  {item.name}
+                </h2>
+                <p className="text-xs sm:text-sm text-gray-500">
+                  {item.category}
+                </p>
+                <p className="text-sm sm:text-base font-bold text-gray-700 mt-1">
+                  {item.price}
+                </p>
+
+                {/* Tombol + / - */}
+                {quantity > 0 ? (
+                  <div className="flex items-center gap-2 mt-3">
+                    <button
+                      onClick={() => removeFromCart(item.id)}
+                      className="px-3 py-1 bg-gray-200 rounded-md text-lg"
+                    >
+                      -
+                    </button>
+                    <span className="text-sm font-medium">{quantity}</span>
+                    <button
+                      onClick={() => addToCart(item)}
+                      className="px-3 py-1 bg-gray-200 rounded-md text-lg"
+                    >
+                      +
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => addToCart(item)}
+                    className="mt-3 bg-[#d4a373] text-white px-3 py-2 rounded-md text-sm hover:bg-[#c6975e] transition"
+                  >
+                    Tambah
+                  </button>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {/* Pagination */}
