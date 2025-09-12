@@ -1,14 +1,9 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import MenuCard from "../components/MenuCard";
 import { menuItems } from "../data/menu";
 
 export default function MenuPage() {
-  const [category, setCategory] = useState("All");
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 8; // tampilkan 8 menu per halaman
-
   const categories = [
     "All",
     "Signature",
@@ -19,75 +14,78 @@ export default function MenuPage() {
     "Milk Based",
     "Etc",
   ];
+  const [selected, setSelected] = useState("All");
 
-  // Filter menu
   const filteredItems =
-    category === "All"
+    selected === "All"
       ? menuItems
-      : menuItems.filter((item) => item.category === category);
-
-  // Hitung pagination
-  const indexOfLast = currentPage * itemsPerPage;
-  const indexOfFirst = indexOfLast - itemsPerPage;
-  const currentItems = filteredItems.slice(indexOfFirst, indexOfLast);
-  const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
-
-  // Ganti halaman
-  const paginate = (pageNumber) => setCurrentPage(pageNumber);
+      : menuItems.filter((item) => item.category === selected);
 
   return (
     <div className="min-h-screen bg-[#fdfbf7] flex flex-col">
       <Navbar />
 
-      <main className="flex-1 px-4 sm:px-8 md:px-12 py-12">
+      <main className="flex-1 p-4">
         {/* Judul */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-10 text-gray-800">
+        <h1 className="text-2xl sm:text-3xl font-bold text-center mb-6 text-gray-800">
           Menu Kami
         </h1>
 
-        {/* Filter */}
-        <div className="flex flex-wrap gap-3 justify-center mb-12">
+        {/* Filter kategori scrollable */}
+        <div className="flex gap-2 overflow-x-auto no-scrollbar px-2 mb-6">
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => {
-                setCategory(cat);
-                setCurrentPage(1); // reset ke halaman 1
-              }}
-              className={`px-4 sm:px-6 py-2 rounded-lg font-medium transition ${
-                category === cat
-                  ? "bg-[#e0b882] text-white"
-                  : "bg-gray-200 hover:bg-gray-300"
+              className={`px-4 py-2 rounded-full text-sm whitespace-nowrap transition ${
+                selected === cat
+                  ? "bg-[#d4a373] text-white"
+                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
               }`}
+              onClick={() => setSelected(cat)}
             >
               {cat}
             </button>
           ))}
         </div>
 
-        {/* Grid Menu */}
-        <div className="max-w-7xl mx-auto grid gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4 justify-center">
-          {currentItems.map((item) => (
-            <div key={item.id} className="flex justify-center">
-              <MenuCard {...item} />
-            </div>
-          ))}
-        </div>
-
-        {/* Pagination */}
-        <div className="flex justify-center mt-10 gap-2">
-          {Array.from({ length: totalPages }, (_, i) => (
-            <button
-              key={i + 1}
-              onClick={() => paginate(i + 1)}
-              className={`px-4 py-2 rounded-lg font-medium ${
-                currentPage === i + 1
-                  ? "bg-[#e0b882] text-white"
-                  : "bg-gray-200 hover:bg-gray-300"
-              }`}
+        {/* Grid menu */}
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+          {filteredItems.map((item) => (
+            <div
+              key={item.id}
+              className="bg-white shadow-md rounded-xl p-4 flex flex-col justify-between"
             >
-              {i + 1}
-            </button>
+              <img
+                src={item.image}
+                alt={item.name}
+                className="w-full h-28 sm:h-32 md:h-40 object-cover rounded-md mb-3"
+              />
+              <h2 className="text-sm sm:text-base font-semibold text-gray-800">
+                {item.name}
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-500">
+                {item.category}
+              </p>
+              <p className="text-sm sm:text-base font-bold text-gray-700 mt-1">
+                {item.price}
+              </p>
+
+              {/* Quantity & Tambah */}
+              <div className="flex items-center justify-between mt-3">
+                <div className="flex items-center gap-2">
+                  <button className="px-2 py-1 bg-gray-200 rounded text-sm">
+                    -
+                  </button>
+                  <span className="text-sm">1</span>
+                  <button className="px-2 py-1 bg-gray-200 rounded text-sm">
+                    +
+                  </button>
+                </div>
+                <button className="bg-[#d4a373] text-white px-3 py-1 rounded-md text-sm hover:bg-[#c6975e] transition">
+                  Tambah
+                </button>
+              </div>
+            </div>
           ))}
         </div>
       </main>
