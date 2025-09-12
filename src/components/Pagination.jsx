@@ -5,12 +5,12 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
   }
 
   return (
-    <div className="flex justify-center items-center mt-6 gap-2">
+    <div className="flex flex-wrap justify-center items-center mt-8 gap-2">
       {/* Tombol Prev */}
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className={`px-3 py-1 rounded-md text-sm font-medium transition ${
+        className={`px-4 py-2 rounded-md text-sm font-medium transition ${
           currentPage === 1
             ? "bg-gray-200 text-gray-400 cursor-not-allowed"
             : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -19,14 +19,14 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
         Prev
       </button>
 
-      {/* Nomor halaman */}
+      {/* Nomor Halaman */}
       {pages.map((page) => (
         <button
           key={page}
           onClick={() => onPageChange(page)}
-          className={`px-3 py-1 rounded-md text-sm font-medium transition ${
+          className={`px-4 py-2 rounded-md text-sm font-medium transition ${
             currentPage === page
-              ? "bg-[#d4a373] text-white"
+              ? "bg-[#d4a373] text-white shadow-md"
               : "bg-gray-100 text-gray-700 hover:bg-gray-200"
           }`}
         >
@@ -38,7 +38,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className={`px-3 py-1 rounded-md text-sm font-medium transition ${
+        className={`px-4 py-2 rounded-md text-sm font-medium transition ${
           currentPage === totalPages
             ? "bg-gray-200 text-gray-400 cursor-not-allowed"
             : "bg-gray-100 text-gray-700 hover:bg-gray-200"

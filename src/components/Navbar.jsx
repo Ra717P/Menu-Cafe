@@ -1,22 +1,14 @@
 import { Link } from "react-router-dom";
-import { useCart } from "../context/CartContext";
 
 export default function Navbar() {
-  const { cart } = useCart();
-
   return (
-    <nav className="bg-gray-100 shadow-md sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <nav className="bg-gray-100 shadow-md">
+      <div className="container mx-auto flex justify-between items-center px-4 py-3">
         {/* Logo */}
-        <Link
-          to="/"
-          className="text-2xl font-dancing text-gray-800 hover:text-[#d4a373] transition"
-        >
-          Sisi Kopi
-        </Link>
+        <h1 className="font-dancing text-2xl text-gray-800">Sisi Kopi</h1>
 
         {/* Menu */}
-        <div className="flex gap-6 items-center text-gray-700 font-medium">
+        <div className="flex items-center gap-4 text-sm sm:text-base">
           <Link to="/" className="hover:text-[#d4a373] transition">
             Home
           </Link>
@@ -29,17 +21,13 @@ export default function Navbar() {
           <Link to="/contact" className="hover:text-[#d4a373] transition">
             Contact
           </Link>
-          {/* Cart */}
+
+          {/* Tombol Cart */}
           <Link
-            to="/cart"
-            className="relative bg-[#e0b882] text-white px-4 py-2 rounded-lg hover:bg-[#d4a373] transition"
+            to="/checkout"
+            className="bg-[#d4a373] text-white px-4 py-2 rounded-md hover:bg-[#c6975e] transition"
           >
             Cart
-            {cart.length > 0 && (
-              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
-                {cart.length}
-              </span>
-            )}
           </Link>
         </div>
       </div>
