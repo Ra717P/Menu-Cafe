@@ -1,6 +1,12 @@
+// src/components/Navbar.jsx
 import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 export default function Navbar() {
+  const { cart } = useCart();
+
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <nav className="bg-gray-100 shadow-md">
       <div className="container mx-auto flex justify-between items-center px-4 py-3">
@@ -22,12 +28,12 @@ export default function Navbar() {
             Contact
           </Link>
 
-          {/* Tombol Cart */}
+          {/* Tombol Cart dengan counter */}
           <Link
-            to="/checkout"
+            to="/cart"
             className="bg-[#d4a373] text-white px-4 py-2 rounded-md hover:bg-[#c6975e] transition"
           >
-            Cart
+            Cart ({totalItems})
           </Link>
         </div>
       </div>

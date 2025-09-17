@@ -1,3 +1,4 @@
+// src/components/MenuCard.jsx
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
 
@@ -37,7 +38,9 @@ export default function MenuCard({ id, name, price, image, category }) {
 
       {/* Tombol tambah */}
       <button
-        onClick={() => addToCart({ id, name, price, image, category }, qty)}
+        onClick={() =>
+          addToCart({ id, name, price, image, category, quantity: qty })
+        }
         className="mt-auto px-5 py-2 bg-[#e0b882] text-white rounded-lg hover:bg-[#d4a373] transition"
       >
         Tambah ke Keranjang

@@ -2,8 +2,9 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    historyApiFallback: true, // agar React Router bisa handle semua route
-  },
+  plugins: [
+    react({
+      fastRefresh: false, // ✅ matikan HMR khusus React
+    }),
+  ],
 });
